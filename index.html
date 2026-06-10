@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>✨ Beautiful To-Do App</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        form {
+            background: rgba(255,255,255,0.15);
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            display: grid;
+            gap: 10px;
+        }
+
+        input, select {
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+        }
+
+        button {
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .add-btn {
+            background: #00e676;
+            color: black;
+        }
+
+        .add-btn:hover {
+            background: #00c853;
+        }
+
+        .filters {
+            margin: 15px 0;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .filters button {
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+
+        .filters button:hover {
+            background: white;
+            color: black;
+        }
+
+        .task-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(12px);
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 15px;
+            transition: 0.3s;
+            border-left: 5px solid #00e676;
+        }
+
+        .task-card:hover {
+            transform: scale(1.02);
+        }
+
+        .completed {
+            opacity: 0.6;
+            text-decoration: line-through;
+            border-left: 5px solid #ff5252;
+        }
+
+        .btn-group {
+            margin-top: 10px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .complete {
+            background: #00e676;
+        }
+
+        .delete {
+            background: #ff5252;
+            color: white;
+        }
+
+        .complete:hover { background:#00c853; }
+        .delete:hover { background:#d50000; }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>✨ Beautiful To-Do App</h1>
+
+    <form id="taskForm">
+        <input id="title" placeholder="Task Title" required />
+        <input id="description" placeholder="Description" required />
+
+        <select id="priority">
+            <option value="low">Low Priority</option>
+            <option value="medium">Medium Priority</option>
+            <option value="high">High Priority</option>
+        </select>
+
+        <input id="dueDate" type="date" />
+
+        <button class="add-btn" type="submit">➕ Add Task</button>
+    </form>
+
+    <div class="filters">
+        <button onclick="filterTasks('all')">All</button>
+        <button onclick="filterTasks('pending')">Pending</button>
+        <button onclick="filterTasks('completed')">Completed</button>
+    </div>
+
+    <div id="taskList"></div>
+
+</div>
+
+<script type="module" src="./main.js"></script>
+
+</body>
+</html>
